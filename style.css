@@ -1,0 +1,31 @@
+/* Custom Utility Classes & Image Styling */
+.project-card-img-wrapper {
+    width: 100%;
+    height: 12rem; /* 192px / h-48 */
+    overflow: hidden;
+}
+
+.project-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* Hero Section Custom Utilities */
+.hero-gradient-text {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-avatar-wrapper {
+    width: 16rem; /* 256px */
+    height: 16rem;
+    position: relative;
+}
+
+.hero-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9999px;
+}

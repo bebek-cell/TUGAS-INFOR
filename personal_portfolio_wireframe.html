@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- === [UBAH DI SINI: Judul Tab Browser] === -->
+    <title>Portofolio Asyam Gokil Keren - Developer & Designer</title>
+    
+    <!-- Tailwind CSS CDN untuk styling yang cepat dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1', // Indigo/Ungu
+                        secondary: '#3b82f6', // Biru
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS Eksternal (Diintegrasikan di head) */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+        }
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+        }
+        .wireframe-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .dark .wireframe-pattern {
+            background-image: radial-gradient(#334155 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 wireframe-pattern">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- === [UBAH DI SINI: LOGO & NAMA BRAND NAVBAR] === -->
+            <a href="#hero" class="flex items-center space-x-3 group">
+                <!-- SVG Logo Dummy -->
+                <svg width="40" height="40" viewBox="0 0 100 100" class="transition-transform group-hover:scale-105">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#8b5cf6" />
+                            <stop offset="100%" stop-color="#3b82f6" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="100" height="100" rx="20" fill="url(#logoGrad)" />
+                    <path d="M30 70 L50 30 L70 70 M40 55 L60 55" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <!-- Teks Logo Navbar -->
+                <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">Asyam<span class="text-indigo-600 dark:text-indigo-400">Gokil</span></span>
+            </a>
+
+            <!-- Desktop Menu Navigasi -->
+            <div class="hidden md:flex items-center space-x-8 font-medium">
+                <a href="#hero" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Beranda</a>
+                <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Tentang Saya</a>
+                <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projek</a>
+                <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Kontak</a>
+                
+                <!-- Dark Mode Toggle Button -->
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <div class="flex items-center md:hidden space-x-2">
+                <button id="themeToggleMobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+                <button id="mobileMenuBtn" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#hero" class="block py-2 px-3 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
+            <a href="#about" class="block py-2 px-3 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Tentang Saya</a>
+            <a href="#projects" class="block py-2 px-3 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Projek</a>
+            <a href="#contact" class="block py-2 px-3 rounded-md text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="pt-32 pb-20 md:pt-40 md:pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Area Teks Hero -->
+                <div class="space-y-6 text-center md:text-left">
+                    
+                    <!-- === [UBAH DI SINI: STATUS PEKERJAAN] === -->
+                    <div class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                        <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 mr-2 animate-pulse"></span>
+                        Terbuka untuk Pekerjaan & Freelance
+                    </div>
+
+                    <!-- === [UBAH DI SINI: NAMA UTAMA Halaman Utama] === -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        Halo, Saya <span class="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">Asyam Gokil Keren</span>
+                    </h1>
+
+                    <!-- === [UBAH DI SINI: PROFESI / PROFESIONAL TITLE] === -->
+                    <p class="text-xl text-slate-600 dark:text-slate-400 font-medium">
+                        FULLSTACK DEVELOPER
+                    </p>
+
+                    <!-- === [UBAH DI SINI: DESKRIPSI SINGKAT HERO] === -->
+                    <p class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto md:mx-0">
+                        Saya merancang dan membangun pengalaman digital yang menarik, responsif, dan mudah digunakan. Berfokus pada performa tinggi dan desain intuitif.
+                    </p>
+
+                    <!-- Tombol Aksi (CTA) -->
+                    <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-4">
+                        <a href="#projects" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-center transition-all shadow-lg shadow-indigo-500/25">
+                            Lihat Portfolio <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#contact" class="px-6 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-center transition-all">
+                            Hubungi Saya
+                        </a>
+                    </div>
+                </div>
+
+                <!-- === [UBAH DI SINI: FOTO PROFIL UTAMA] === -->
+                <div class="flex justify-center relative">
+                    <div class="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl bg-slate-200 dark:bg-slate-800 p-2 border-2 border-dashed border-indigo-300 dark:border-indigo-800 relative flex items-center justify-center overflow-visible">
+                        
+                        <!-- Gambar Profile Ghost Rider (yok-ghost-rider.png) -->
+                        <img src="WhatsApp Image 2026-07-31 at 09.36.58.jpeg" alt="Foto Profil Asyam Gokil Keren" class="w-full h-full object-cover rounded-2xl shadow-inner">
+
+                        <!-- === [UBAH DI SINI: BADGE PENGALAMAN KERJA] === -->
+                        <div class="absolute -bottom-4 -right-4 bg-white dark:bg-slate-800 p-4 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 flex items-center space-x-3 z-10">
+                            <i class="fa-solid fa-fire text-amber-500 text-2xl animate-bounce"></i>
+                            <div>
+                                <p class="text-xs text-slate-500">Status</p>
+                                <p class="font-bold text-sm text-indigo-600 dark:text-indigo-400">Super Gokil</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG SAYA -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Tentang Saya</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Sekilas mengenai latar belakang saya, keahlian teknis, dan pengalaman kerja yang pernah saya jalani.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Deskripsi & Keahlian -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Mengenal Lebih Dekat</h3>
+                    
+                    <!-- === [UBAH DI SINI: PARAGRAF BIOGRAFI / TENTANG SAYA] === -->
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Saya seorang pengembang web frontend yang berdedikasi menciptakan solusi digital berkualitas tinggi. Berlatar belakang Teknik Informatika, saya memiliki passion yang kuat dalam pembuatan antarmuka web yang intuitif dan modern.
+                    </p>
+                    
+                    <h4 class="text-lg font-semibold text-slate-900 dark:text-white pt-2">Keahlian Utama:</h4>
+                    
+                    <!-- === [UBAH DI SINI: DAFTAR KEAHLIAN / SKILLS] === -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Skill 1 -->
+                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center space-x-3">
+                            <i class="fa-brands fa-html5 text-orange-500 text-xl"></i>
+                            <span class="font-medium">HTML5 & CSS3</span>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center space-x-3">
+                            <i class="fa-brands fa-js text-yellow-500 text-xl"></i>
+                            <span class="font-medium">JavaScript (ES6+)</span>
+                        </div>
+                        <!-- Skill 3 -->
+                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center space-x-3">
+                            <i class="fa-brands fa-react text-cyan-500 text-xl"></i>
+                            <span class="font-medium">React JS</span>
+                        </div>
+                        <!-- Skill 4 -->
+                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center space-x-3">
+                            <i class="fa-brands fa-css3-alt text-indigo-500 text-xl"></i>
+                            <span class="font-medium">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === [UBAH DI SINI: RIWAYAT PENGALAMAN KERJA] === -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Pengalaman Ringkas</h3>
+                    <div class="space-y-6 border-l-2 border-indigo-500 pl-6 ml-2">
+                        
+                        <!-- Pengalaman 1 -->
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 border-4 border-white dark:border-slate-900"></div>
+                            <!-- Tahun -->
+                            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">2023 - Sekarang</span>
+                            <!-- Posisi -->
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Frontend Developer</h4>
+                            <!-- Perusahaan -->
+                            <p class="text-sm text-slate-500 dark:text-slate-400">PT. Teknologi Digital Nusantara</p>
+                            <!-- Deskripsi singkat -->
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Mengembangkan antarmuka aplikasi web berskala besar menggunakan React dan Tailwind CSS.</p>
+                        </div>
+
+                        <!-- Pengalaman 2 -->
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 border-4 border-white dark:border-slate-900"></div>
+                            <!-- Tahun -->
+                            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">2021 - 2023</span>
+                            <!-- Posisi -->
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">UI/UX Designer & Web Dev</h4>
+                            <!-- Perusahaan -->
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Freelance</p>
+                            <!-- Deskripsi singkat -->
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Membuat wireframe, desain UI, dan website responsive untuk berbagai klien UMKM.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- PROJEK / PORTFOLIO -->
+<section id="projects" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">PAMER</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded-full mb-4"></div>
+            <p class="text-slate-600 dark:text-slate-400">
+                AKU PAMER.
+            </p>
+        </div>
+
+        <!-- Grid Projek -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- === KARTU PROJEK 1 === -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <!-- Wrapper Gambar Fit & Rapi -->
+                <div class="w-full h-48 bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                    <img src="WhatsApp Image 2026-07-31 at 09.41.13.jpeg" alt="ARDUIONOOK PART 1" class="w-full h-full object-cover">
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Web Application</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-1 mb-2">ARDUIONOOK PART 1</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">
+                            ELON REKRUT AKU GUA ME.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 text-xs bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 rounded-md font-medium">React</span>
+                            <span class="px-2 py-1 text-xs bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 rounded-md font-medium">Tailwind</span>
+                            <span class="px-2 py-1 text-xs bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 rounded-md font-medium">Chart.js</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="https://example.com" target="_blank" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center">
+                                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
+                            </a>
+                            <a href="https://github.com" target="_blank" class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:underline flex items-center">
+                                GitHub <i class="fa-brands fa-github ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- === KARTU PROJEK 2 === -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <!-- Wrapper Gambar Fit & Rapi -->
+                <div class="w-full h-48 bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                    <img src="yok-ghost-rider.gif" alt="Aplikasi Manajemen Tugas" class="w-full h-full object-cover">
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Mobile Web App</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-1 mb-2">GHOST RIDER YOUUK</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">
+                            YOOUUUUUUUUUK
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 text-xs bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 rounded-md font-medium">Vue.js</span>
+                            <span class="px-2 py-1 text-xs bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 rounded-md font-medium">Firebase</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="https://example.com" target="_blank" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center">
+                                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
+                            </a>
+                            <a href="https://github.com" target="_blank" class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:underline flex items-center">
+                                GitHub <i class="fa-brands fa-github ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- === KARTU PROJEK 3 === -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                       <div class="w-full h-48 bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                    <img src="WhatsApp Image 2026-07-28 at 20.05.53.jpeg" alt="SOKLIIIN" class="w-full h-full object-cover">
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">Landing Page</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-1 mb-2">Company Profile SaaS</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">
+                           Aku seneng so klin timbang wipol, OTW ITS 2027
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 text-xs bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 rounded-md font-medium">HTML5</span>
+                            <span class="px-2 py-1 text-xs bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 rounded-md font-medium">Tailwind CSS</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="https://example.com" target="_blank" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center">
+                                Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
+                            </a>
+                            <a href="https://github.com" target="_blank" class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:underline flex items-center">
+                                GitHub <i class="fa-brands fa-github ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- KONTAK -->
+    <section id="contact" class="py-20 bg-white dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Hubungi Saya</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Memiliki proyek menarik atau ingin berdiskusi? Jangan ragu untuk menghubungi saya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- === [UBAH DI SINI: INFORMASI KONTAK DIREK] === -->
+                <div class="space-y-6">
+                    <!-- Email Kontak -->
+                    <div class="flex items-start space-x-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <div class="p-3 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg">
+                            <i class="fa-solid fa-envelope text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Email</h4>
+                            <!-- Teks Alamat Email Anda -->
+                            <p class="text-sm text-slate-600 dark:text-slate-400">asyamramadhan3@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Nomor Telepon/WhatsApp -->
+                    <div class="flex items-start space-x-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <div class="p-3 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg">
+                            <i class="fa-solid fa-phone text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Telepon/WA</h4>
+                            <!-- Teks Nomor HP Anda -->
+                            <p class="text-sm text-slate-600 dark:text-slate-400">+62 812-PRIVASI</p>
+                        </div>
+                    </div>
+
+                    <!-- Lokasi Anda -->
+                    <div class="flex items-start space-x-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <div class="p-3 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg">
+                            <i class="fa-solid fa-location-dot text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Lokasi</h4>
+                            <!-- Teks Kota/Negara Anda -->
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Jakarta, Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === [FORMULIR KONTAK INTERAKTIF] === -->
+                <div class="lg:col-span-2 bg-slate-50 dark:bg-slate-800 p-8 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <form id="contactForm" class="space-y-6" onsubmit="event.preventDefault(); alert('Pesan Anda berhasil dikirim!');">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Nama Lengkap</label>
+                                <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Alamat Email</label>
+                                <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Subjek</label>
+                            <input type="text" required placeholder="Diskusi Proyek Web" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Pesan</label>
+                            <textarea rows="4" required placeholder="Tuliskan pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold transition-all shadow-lg shadow-indigo-500/25">
+                            Kirim Pesan <i class="fa-solid fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            
+            <!-- === [UBAH DI SINI: TEKS COPYRIGHT FOOTER] === -->
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                &copy; 2026 Asyam Gokil Keren. Seluruh hak cipta dilindungi.
+            </p>
+            
+            <!-- === [UBAH DI SINI: LINK MEDIA SOSIAL] === -->
+            <div class="flex space-x-6 text-slate-600 dark:text-slate-400">
+                <a href="https://github.com" target="_blank" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                <a href="https://linkedin.com" target="_blank" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                <a href="https://twitter.com" target="_blank" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
+                <a href="https://instagram.com" target="_blank" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT UNTUK INTERAKTIVITAS -->
+    <script>
+        // Logika Mode Gelap/Terang (Dark Mode)
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeToggleMobileBtn = document.getElementById('themeToggleMobile');
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', toggleDarkMode);
+        themeToggleMobileBtn.addEventListener('click', toggleDarkMode);
+
+        // Logika Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Menutup menu mobile saat link diklik
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
